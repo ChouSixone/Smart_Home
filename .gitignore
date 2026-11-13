@@ -1,0 +1,13 @@
+# Keil MDK 编译输出目录（.o/.axf/.hex/.map 等全在这里）
+MDK-ARM/Smart_Home_V2/
+
+# 编译清单文件
+*.lst
+
+# Keil 个人窗口布局（含用户名，每人不同）
+*.uvguix.*
+
+# 备份与系统杂屑
+*.bak
+Thumbs.db
+desktop.ini
