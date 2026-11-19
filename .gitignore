@@ -11,3 +11,18 @@ MDK-ARM/Smart_Home_V2/
 *.bak
 Thumbs.db
 desktop.ini
+# Keil 构建产物与临时文件
+MDK-ARM/.tmp/
+MDK-ARM/Smart_Home_V2/Objects/
+MDK-ARM/Smart_Home_V2/Listings/
+MDK-ARM/*.uvguix.*
+*.o
+*.d
+*.crf
+*.axf
+*.htm
+*.lnp
+*.dep
+*.iex
+JLinkLog.txt
+*.scvd

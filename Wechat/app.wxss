@@ -1,0 +1,84 @@
+/**
+ * 全局设计系统 —— 三个页面共用的色彩与组件规范
+ * 主题色 #7aa845（橄榄绿），呼应设备端 LED_FINGER 的绿色语义
+ */
+page {
+  --primary: #7aa845;        /* 主题色：按钮、强调文字 */
+  --primary-light: #eef4dd;  /* 主题色浅底：选中态、结果条底色 */
+  --primary-dark: #5d8433;   /* 按钮按压态 */
+  --text-main: #2b2f33;      /* 主文字 */
+  --text-sub: #8a919c;       /* 次文字：标题、说明 */
+  --text-faint: #c0c6cf;     /* 弱文字：占位、注释 */
+  --bg: #f4f6f8;             /* 页面底色 */
+  --card-bg: #ffffff;        /* 卡片底色 */
+  --ok: #52a352;             /* 成功/开启 */
+  --warn: #e6a23c;           /* 警示 */
+  --err: #d9534f;            /* 失败 */
+  background-color: #f4f6f8;
+  color: #2b2f33;
+  font-size: 28rpx;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 14rpx rgba(43, 47, 51, 0.05);
+}
+
+/* ===== 分组标题 ===== */
+.section-head {
+  display: flex;
+  align-items: center;
+  margin: 36rpx 4rpx 20rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #2b2f33;
+}
+.section-head::before {
+  content: "";
+  width: 10rpx;
+  height: 30rpx;
+  border-radius: 6rpx;
+  background-color: #7aa845;
+  margin-right: 16rpx;
+}
+
+/* ===== 按钮（view 实现，绕开小程序 button 默认样式） ===== */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84rpx;
+  border-radius: 20rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #7aa845;
+  box-shadow: 0 6rpx 14rpx rgba(122, 168, 69, 0.35);
+}
+.btn:active {
+  background-color: #5d8433;
+}
+
+/* ===== 输入框 ===== */
+.input-box {
+  height: 84rpx;
+  background-color: #f4f6f8;
+  border-radius: 20rpx;
+  padding: 0 28rpx;
+  font-size: 30rpx;
+  color: #2b2f33;
+}
+
+/* ===== 数值文字 ===== */
+.v-main {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #2b2f33;
+}
+.v-sub {
+  font-size: 24rpx;
+  color: #8a919c;
+}

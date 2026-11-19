@@ -59,8 +59,6 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define BEEP_Pin GPIO_PIN_0
 #define BEEP_GPIO_Port GPIOA
-#define ESP8266_Pin GPIO_PIN_3
-#define ESP8266_GPIO_Port GPIOA
 #define LED_WARNING_Pin GPIO_PIN_4
 #define LED_WARNING_GPIO_Port GPIOA
 #define LED0_Pin GPIO_PIN_5
@@ -69,10 +67,6 @@ void Error_Handler(void);
 #define LED_FINGER_GPIO_Port GPIOA
 #define DHT11_Pin GPIO_PIN_8
 #define DHT11_GPIO_Port GPIOA
-#define BH1750_SCL_Pin GPIO_PIN_6
-#define BH1750_SCL_GPIO_Port GPIOB
-#define BH1750_SDA_Pin GPIO_PIN_7
-#define BH1750_SDA_GPIO_Port GPIOB
 #define OLED_SCL_Pin GPIO_PIN_8
 #define OLED_SCL_GPIO_Port GPIOB
 #define OLED_SDA_Pin GPIO_PIN_9

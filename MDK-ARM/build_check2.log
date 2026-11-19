@@ -1,0 +1,16 @@
+*** Using Compiler 'V5.06 update 6 (build 750)', folder: 'D:\Keil_v5\ARM\ARMCC\Bin'
+Build target 'Smart_Home_V2'
+compiling at_port.c...
+compiling at_driver.c...
+compiling stm32f1xx_it.c...
+linking...
+Smart_Home_V2\Smart_Home_V2.axf: Error: L6218E: Undefined symbol log_printf (referred from at_driver.o).
+Smart_Home_V2\Smart_Home_V2.axf: Error: L6218E: Undefined symbol delay_ms (referred from at_port.o).
+Smart_Home_V2\Smart_Home_V2.axf: Error: L6218E: Undefined symbol sys_tick_ms (referred from at_port.o).
+Smart_Home_V2\Smart_Home_V2.axf: Error: L6218E: Undefined symbol usart1_send (referred from at_port.o).
+Not enough information to list image symbols.
+Not enough information to list load addresses in the image map.
+Finished: 2 information, 0 warning and 4 error messages.
+"Smart_Home_V2\Smart_Home_V2.axf" - 4 Error(s), 0 Warning(s).
+Target not created.
+Build Time Elapsed:  00:00:01

@@ -1,0 +1,20 @@
+<!--login.wxml-->
+<view class="page">
+  <view class="login-container card">
+    <view class="login-header">
+      <view class="login-title">智能家居与门禁一体化</view>
+      <view class="login-subtitle">请登录以访问控制界面</view>
+    </view>
+    <view class="login-form">
+      <view class="form-item">
+        <view class="form-label">账号</view>
+        <input class="input-box" placeholder="请输入账号" value="{{username}}" bindinput="onUsernameInput"/>
+      </view>
+      <view class="form-item">
+        <view class="form-label">密码</view>
+        <input class="input-box" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" password="true"/>
+      </view>
+      <view class="btn login-btn" bindtap="onLogin">登 录</view>
+    </view>
+  </view>
+</view>

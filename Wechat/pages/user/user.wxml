@@ -1,0 +1,43 @@
+<!--pages/user/user.wxml-->
+<view class="page">
+  <view class="user-header card">
+    <view class="user-avatar">
+      <image src="/static/icon/user.png" mode="aspectFit"/>
+    </view>
+    <view class="user-info">
+      <view class="user-name">{{currentUser.username || 'admin'}}</view>
+      <view class="user-role">管理员</view>
+    </view>
+  </view>
+
+  <view class="user-section card">
+    <view class="section-title">账户设置</view>
+    <view class="setting-item">
+      <view class="setting-label">用户名</view>
+      <input class="setting-input input-box" placeholder="请输入新用户名" value="{{newUsername}}" bindinput="onNewUsernameInput"/>
+    </view>
+    <view class="setting-item">
+      <view class="setting-label">新密码</view>
+      <input class="setting-input input-box" placeholder="请输入新密码" value="{{newPassword}}" bindinput="onNewPasswordInput" password="true"/>
+    </view>
+    <view class="setting-item">
+      <view class="setting-label">确认密码</view>
+      <input class="setting-input input-box" placeholder="请再次输入新密码" value="{{confirmPassword}}" bindinput="onConfirmPasswordInput" password="true"/>
+    </view>
+    <view class="btn update-btn" bindtap="onUpdatePassword">更新账户信息</view>
+  </view>
+
+  <view class="user-section card">
+    <view class="section-title">系统信息</view>
+    <view class="info-item">
+      <view class="info-label">系统版本</view>
+      <view class="info-value">1.0.0</view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">设备数量</view>
+      <view class="info-value">1</view>
+    </view>
+  </view>
+
+  <view class="btn logout-btn" bindtap="onLogout">退出登录</view>
+</view>

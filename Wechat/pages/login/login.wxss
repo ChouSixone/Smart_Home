@@ -1,0 +1,52 @@
+/* login.wxss：布局专属样式，公共组件见 app.wxss */
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 36rpx;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 560rpx;
+  padding: 72rpx 56rpx;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 64rpx;
+}
+
+.login-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #7aa845;
+  margin-bottom: 16rpx;
+}
+
+.login-subtitle {
+  font-size: 26rpx;
+  color: #8a919c;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #8a919c;
+}
+
+.login-btn {
+  margin-top: 12rpx;
+}

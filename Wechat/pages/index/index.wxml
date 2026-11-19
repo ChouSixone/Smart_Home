@@ -1,0 +1,128 @@
+<!--index.wxml：属性与 STM32 固件 / OneNET 物模型三方对齐-->
+<view class="page">
+
+  <!-- ===== 顶部环境总览（渐变主题卡） ===== -->
+  <view class="hero">
+    <view class="hero-deco a"></view>
+    <view class="hero-deco b"></view>
+    <view class="hero-top">
+      <view>
+        <view class="hero-title">智能家居控制台</view>
+        <view class="hero-sub">环境实时监测</view>
+      </view>
+      <view class="hero-badge">
+        <view class="hero-dot {{deviceStatusLog.data.list[0].status == 1 ? 'on' : 'off'}}"></view>
+        <text>{{deviceStatusLog.data.list[0].status == 1 ? '设备在线' : '设备离线'}}</text>
+      </view>
+    </view>
+    <view class="hero-row">
+      <view class="hero-item">
+        <image class="hero-icon" src="/static/icon/temperture.png" mode="aspectFit"/>
+        <view>
+          <view class="hero-label">温度</view>
+          <view class="hero-value">{{deviceValueMap.temp}}℃</view>
+        </view>
+      </view>
+      <view class="hero-item">
+        <image class="hero-icon" src="/static/icon/humidity.png" mode="aspectFit"/>
+        <view>
+          <view class="hero-label">湿度</view>
+          <view class="hero-value">{{deviceValueMap.humi}}%</view>
+        </view>
+      </view>
+      <view class="hero-item">
+        <image class="hero-icon" src="/static/icon/light.png" mode="aspectFit"/>
+        <view>
+          <view class="hero-label">光照</view>
+          <view class="hero-value">{{deviceValueMap.light}}Lx</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 门禁监控 ===== -->
+  <view class="section-head">门禁监控</view>
+  <view class="grid">
+    <view class="card cell">
+      <view class="chip"><image class="chip-icon" src="/static/icon/fingerprint_count.png" mode="aspectFit"/></view>
+      <view class="cell-body">
+        <view class="cell-title">指纹录入数量</view>
+        <view class="cell-value"><text class="cell-num">{{deviceValueMap.fingerprint_count}}</text><text class="cell-unit">个</text></view>
+        <view class="cell-note">当前指纹库容量</view>
+      </view>
+    </view>
+    <view class="card cell">
+      <view class="chip"><image class="chip-icon" src="/static/icon/door.png" mode="aspectFit"/></view>
+      <view class="cell-body">
+        <view class="cell-title">大门状态</view>
+        <view class="cell-value">
+          <text class="cell-num" style="color: {{doorOpen ? '#e6a23c' : '#52a352'}};">{{doorOpen ? '开启' : '已关闭'}}</text>
+        </view>
+        <view class="cell-note">指纹验证通过即开门（LED_FINGER 模拟）</view>
+      </view>
+    </view>
+    <view class="card cell">
+      <view class="chip"><image class="chip-icon" src="/static/icon/user_id.png" mode="aspectFit"/></view>
+      <view class="cell-body">
+        <view class="cell-title">解锁用户编号</view>
+        <view class="cell-value">
+          <text class="cell-num" wx:if="{{deviceValueMap.unlock_seq > 0}}">#{{deviceValueMap.unlock_user}}</text>
+          <text class="cell-num faint" wx:else>暂无</text>
+        </view>
+        <view class="cell-note">最近一次指纹开锁</view>
+      </view>
+    </view>
+    <view class="card cell">
+      <view class="chip"><image class="chip-icon" src="/static/icon/fingerprint_enroll.png" mode="aspectFit"/></view>
+      <view class="cell-body">
+        <view class="cell-title">解锁次数</view>
+        <view class="cell-value"><text class="cell-num">{{deviceValueMap.unlock_seq}}</text><text class="cell-unit">次</text></view>
+        <view class="cell-note">累计成功开锁</view>
+      </view>
+    </view>
+    <view class="card cell span-2">
+      <view class="chip"><image class="chip-icon" src="/static/icon/result.png" mode="aspectFit"/></view>
+      <view class="cell-body">
+        <view class="cell-title">操作结果</view>
+        <view class="cell-value">
+          <text class="cell-num result" wx:if="{{fpStatus}}" style="color: {{fpStatusOk ? '#52a352' : '#d9534f'}};">{{fpStatus}}</text>
+          <text class="cell-num faint" wx:else>暂无命令记录</text>
+        </view>
+        <view class="cell-note" wx:if="{{fpCmdText}}">最近命令：{{fpCmdText}} · 对象 #{{fpTargetLast}}</view>
+        <view class="cell-note" wx:else>下发指纹命令后，此处显示设备执行结果</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 设备控制 ===== -->
+  <view class="section-head">设备控制</view>
+  <view class="grid">
+    <view class="card cell span-2">
+      <view class="chip"><image class="chip-icon" src="/static/icon/LED.png" mode="aspectFit"/></view>
+      <view class="cell-body">
+        <view class="cell-title">客厅灯</view>
+        <view class="cell-note">开关即时下发到设备</view>
+      </view>
+      <view class="ctrl">
+        <!-- 等待设备确认期间用加载动画替代开关，禁止重复操作 -->
+        <view class="spinner" wx:if="{{ledPending}}"></view>
+        <switch wx:else checked="{{deviceValueMap.led}}" bindchange="onenet_set_device_property" data-param="led" color="#7aa845"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 门禁管理 ===== -->
+  <view class="section-head">门禁管理</view>
+  <view class="card panel">
+    <view class="panel-note">输入指纹编号（0~499）后点击操作；录入需到设备上按压指纹</view>
+    <view class="panel-row">
+      <input class="input-box grow" type="number" placeholder="操作对象：指纹编号"
+             value="{{fpTargetInput}}" bindinput="onFpTargetInput"/>
+    </view>
+    <view class="panel-row btns">
+      <view class="btn grow" bindtap="onFpEnroll">指纹录入</view>
+      <view class="btn grow btn-plain" bindtap="onFpDelete">指纹删除</view>
+    </view>
+  </view>
+
+</view>
